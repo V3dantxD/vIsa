@@ -1,0 +1,28 @@
+# Server Secrets
+server/.env
+
+# Logs (Global pattern covers all subfolders)
+**/logs
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+**/lerna-debug.log*
+
+# Dependencies and Builds
+client/node_modules
+client/dist
+client/dist-ssr
+**/*.local
+
+# Editor directories and files (Global patterns)
+.vscode/*
+!.vscode/extensions.json
+.idea
+**/.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
