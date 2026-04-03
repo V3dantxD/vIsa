@@ -1,13 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  Globe2,
-  Mail,
-  Phone,
-  MapPin,
-  Linkedin,
-  Twitter,
-  Instagram,
-} from "lucide-react";
+import { Globe2, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -26,17 +18,6 @@ export default function Footer() {
               A premium immigration consultancy delivering expertly crafted visa
               solutions for individuals and businesses across 60+ countries.
             </p>
-            <div className="flex gap-4 mt-6">
-              {[Linkedin, Twitter, Instagram].map((Icon, i) => (
-                <a // ✅ opening <a> tag was missing
-                  key={i}
-                  href="#"
-                  className="w-9 h-9 border border-[#d4a017]/20 flex items-center justify-center text-[#e8e4dc]/40 hover:border-[#d4a017] hover:text-[#d4a017] transition-all duration-300"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Quick Links */}
