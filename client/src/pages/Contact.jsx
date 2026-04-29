@@ -66,12 +66,12 @@ export default function Contact() {
       transition={{ duration: 0.5 }}
     >
       {/* Hero */}
-      <section className="pt-40 pb-16 bg-[#060d16] relative overflow-hidden">
+      <section className="pt-40 pb-16 bg-white relative overflow-hidden">
         <div
           className="absolute left-0 top-1/2 -translate-y-1/2 w-1/2 h-full opacity-5"
           style={{
             background:
-              "radial-gradient(ellipse at left, #d4a017, transparent 70%)",
+              "radial-gradient(ellipse at left, var(--accent), transparent 70%)",
           }}
         />
         <div className="relative max-w-5xl mx-auto px-6 text-center">
@@ -82,7 +82,7 @@ export default function Contact() {
             className="flex items-center justify-center gap-3 mb-6"
           >
             <span className="section-divider" />
-            <span className="text-[#d4a017] text-xs uppercase tracking-widest font-body">
+            <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
               Get In Touch
             </span>
             <span className="section-divider" />
@@ -96,14 +96,14 @@ export default function Contact() {
           >
             Let's Talk About
             <br />
-            <span className="text-gold-gradient">Your Future.</span>
+            <span className="text-[var(--accent)]">Your Future.</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="visible"
             custom={2}
-            className="font-body text-lg text-[#e8e4dc]/60 max-w-xl mx-auto"
+            className="font-body text-lg text-gray-500 max-w-xl mx-auto"
           >
             Book a free consultation or send us your query. A senior advisor
             will respond within 72 hours.
@@ -112,7 +112,7 @@ export default function Contact() {
       </section>
 
       {/* Form + Info */}
-      <section className="py-24 bg-[#060d16]">
+      <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-5 gap-12">
             {/* Form */}
@@ -124,18 +124,18 @@ export default function Contact() {
               className="lg:col-span-3"
             >
               {status === "success" ? (
-                <div className="border border-[#d4a017]/20 bg-[#0d1b2a]/50 p-12 text-center h-full flex flex-col items-center justify-center gap-6">
-                  <CheckCircle2 className="w-16 h-16 text-[#d4a017]" />
+                <div className="border border-gray-200 bg-gray-50 p-12 text-center h-full flex flex-col items-center justify-center gap-6">
+                  <CheckCircle2 className="w-16 h-16 text-[var(--primary)]" />
                   <h3 className="font-display text-3xl font-bold">
                     Inquiry Received!
                   </h3>
-                  <p className="font-body text-[#e8e4dc]/60 max-w-sm">
+                  <p className="font-body text-gray-500 max-w-sm">
                     Thank you for reaching out. A senior advisor will contact
                     you within 72 hours.
                   </p>
                   <button
                     onClick={() => setStatus("idle")}
-                    className="mt-4 px-6 py-3 border border-[#d4a017]/30 text-[#d4a017] text-sm uppercase tracking-widest font-body hover:bg-[#d4a017] hover:text-[#060d16] transition-all duration-300"
+                    className="mt-4 px-6 py-3 border border-gray-200 text-[var(--primary)] text-sm uppercase tracking-widest font-body hover:bg-[var(--primary)] hover:text-white transition-all duration-300"
                   >
                     Send Another
                   </button>
@@ -144,7 +144,7 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
-                      <label className="text-xs uppercase tracking-widest text-[#e8e4dc]/40 font-body mb-2 block">
+                      <label className="text-xs uppercase tracking-widest text-gray-400 font-body mb-2 block">
                         Full Name *
                       </label>
                       <input
@@ -157,7 +157,7 @@ export default function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs uppercase tracking-widest text-[#e8e4dc]/40 font-body mb-2 block">
+                      <label className="text-xs uppercase tracking-widest text-gray-400 font-body mb-2 block">
                         Email Address *
                       </label>
                       <input
@@ -174,7 +174,7 @@ export default function Contact() {
 
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
-                      <label className="text-xs uppercase tracking-widest text-[#e8e4dc]/40 font-body mb-2 block">
+                      <label className="text-xs uppercase tracking-widest text-gray-400 font-body mb-2 block">
                         Phone Number
                       </label>
                       <input
@@ -186,7 +186,7 @@ export default function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs uppercase tracking-widest text-[#e8e4dc]/40 font-body mb-2 block">
+                      <label className="text-xs uppercase tracking-widest text-gray-400 font-body mb-2 block">
                         Visa Type
                       </label>
                       <select
@@ -200,7 +200,7 @@ export default function Contact() {
                           <option
                             key={v}
                             value={v}
-                            style={{ background: "#0d1b2a" }}
+                            style={{ background: "#ffffff", color: "#111827" }}
                           >
                             {v}
                           </option>
@@ -210,7 +210,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="text-xs uppercase tracking-widest text-[#e8e4dc]/40 font-body mb-2 block">
+                    <label className="text-xs uppercase tracking-widest text-gray-400 font-body mb-2 block">
                       Message *
                     </label>
                     <textarea
@@ -231,7 +231,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="inline-flex items-center gap-3 px-8 py-4 bg-[#d4a017] text-[#060d16] font-body font-semibold uppercase tracking-widest text-sm hover:bg-[#f0c96b] transition-all duration-300 disabled:opacity-50 group"
+                    className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--primary)] text-white font-body font-semibold uppercase tracking-widest text-sm hover:bg-opacity-90 transition-all duration-300 disabled:opacity-50 group"
                   >
                     {status === "loading" ? "Sending..." : "Submit Inquiry"}
                     <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -274,15 +274,15 @@ export default function Contact() {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="border border-[#d4a017]/10 p-6 bg-[#0d1b2a]/30"
+                  className="border border-gray-200 p-6 bg-gray-50"
                 >
                   <div className="flex items-start gap-4">
-                    <item.icon className="w-5 h-5 text-[#d4a017] mt-0.5 flex-shrink-0" />
+                    <item.icon className="w-5 h-5 text-[var(--primary)] mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-[#d4a017] font-body mb-1">
+                      <p className="text-xs uppercase tracking-widest text-[var(--primary)] font-body mb-1">
                         {item.label}
                       </p>
-                      <p className="text-sm text-[#e8e4dc]/60 font-body whitespace-pre-line">
+                      <p className="text-sm text-gray-500 font-body whitespace-pre-line">
                         {item.value}
                       </p>
                     </div>
@@ -290,37 +290,37 @@ export default function Contact() {
                 </div>
               ))}
 
-              <div className="border border-[#d4a017]/10 p-6 bg-[#0d1b2a]/30">
+              <div className="border border-gray-200 p-6 bg-gray-50">
                 <div className="flex items-center gap-4 mb-4">
-                  <Phone className="w-5 h-5 text-[#d4a017]" />
+                  <Phone className="w-5 h-5 text-[var(--primary)]" />
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-[#d4a017] font-body mb-1">
+                    <p className="text-xs uppercase tracking-widest text-[var(--primary)] font-body mb-1">
                       Phone
                     </p>
-                    <p className="text-sm text-[#e8e4dc]/60 font-body">
+                    <p className="text-sm text-gray-500 font-body">
                       +971 4 000 0000
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <Mail className="w-5 h-5 text-[#d4a017]" />
+                  <Mail className="w-5 h-5 text-[var(--primary)]" />
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-[#d4a017] font-body mb-1">
+                    <p className="text-xs uppercase tracking-widest text-[var(--primary)] font-body mb-1">
                       Email
                     </p>
-                    <p className="text-sm text-[#e8e4dc]/60 font-body">
+                    <p className="text-sm text-gray-500 font-body">
                       hello@vizaelite.com
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="border border-[#d4a017]/20 p-6 bg-gradient-to-br from-[#d4a017]/5 to-transparent">
-                <p className="text-xs uppercase tracking-widest text-[#d4a017] font-body mb-2">
+              <div className="border border-gray-200 p-6 bg-gradient-to-br from-[var(--accent)]/5 to-transparent">
+                <p className="text-xs uppercase tracking-widest text-[var(--primary)] font-body mb-2">
                   Response Time
                 </p>
                 <p className="font-display text-3xl font-bold">72 Hours</p>
-                <p className="text-sm text-[#e8e4dc]/40 font-body mt-1">
+                <p className="text-sm text-gray-400 font-body mt-1">
                   Guaranteed first response
                 </p>
               </div>

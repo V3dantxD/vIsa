@@ -86,12 +86,12 @@ export default function CaseStudies() {
       transition={{ duration: 0.5 }}
     >
       {/* Hero */}
-      <section className="pt-40 pb-24 bg-[#060d16] relative overflow-hidden">
+      <section className="pt-40 pb-24 bg-white relative overflow-hidden">
         <div
           className="absolute right-0 top-0 w-1/3 h-full opacity-10"
           style={{
             background:
-              "radial-gradient(ellipse at right top, #d4a017, transparent 60%)",
+              "radial-gradient(ellipse at right top, var(--accent), transparent 60%)",
           }}
         />
         <div className="relative max-w-5xl mx-auto px-6">
@@ -102,7 +102,7 @@ export default function CaseStudies() {
             className="flex items-center gap-3 mb-6"
           >
             <span className="section-divider" />
-            <span className="text-[#d4a017] text-xs uppercase tracking-widest font-body">
+            <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
               Case Studies
             </span>
           </motion.div>
@@ -115,14 +115,14 @@ export default function CaseStudies() {
           >
             Real People.
             <br />
-            <span className="text-gold-gradient">Real Results.</span>
+            <span className="text-[var(--accent)]">Real Results.</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="visible"
             custom={2}
-            className="font-body text-lg text-[#e8e4dc]/60 max-w-2xl leading-relaxed"
+            className="font-body text-lg text-gray-500 max-w-2xl leading-relaxed"
           >
             Every case is different. Every solution is custom. Explore how we've
             navigated complex immigration challenges for our clients around the
@@ -132,7 +132,7 @@ export default function CaseStudies() {
       </section>
 
       {/* Cases */}
-      <section className="py-24 bg-[#060d16]">
+      <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6 space-y-20">
           {cases.map((c, i) => (
             <motion.article
@@ -142,33 +142,33 @@ export default function CaseStudies() {
               whileInView="visible"
               viewport={{ once: true }}
               custom={i}
-              className="border border-[#d4a017]/10"
+              className="border border-gray-200"
             >
               {/* Card header */}
-              <div className="bg-[#0d1b2a]/50 p-8 border-b border-[#d4a017]/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="bg-gray-50 p-8 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                  <span className="text-xs text-[#d4a017] border border-[#d4a017]/20 px-2 py-1 uppercase tracking-widest font-body">
+                  <span className="text-xs text-[var(--primary)] border border-gray-200 px-2 py-1 uppercase tracking-widest font-body">
                     {c.category}
                   </span>
                   <h2 className="font-display text-3xl font-bold mt-3">
                     {c.client}
                   </h2>
-                  <p className="text-sm text-[#e8e4dc]/50 font-body mt-1">
+                  <p className="text-sm text-gray-500 font-body mt-1">
                     {c.type}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-6">
-                  <div className="flex items-center gap-2 text-sm text-[#e8e4dc]/60 font-body">
-                    <MapPin className="w-4 h-4 text-[#d4a017]" />
+                  <div className="flex items-center gap-2 text-sm text-gray-500 font-body">
+                    <MapPin className="w-4 h-4 text-[var(--primary)]" />
                     {c.country}
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-[#e8e4dc]/60 font-body">
-                    <Clock className="w-4 h-4 text-[#d4a017]" />
+                  <div className="flex items-center gap-2 text-sm text-gray-500 font-body">
+                    <Clock className="w-4 h-4 text-[var(--primary)]" />
                     {c.duration}
                   </div>
                   <div className="flex items-center gap-2 text-sm font-body">
-                    <TrendingUp className="w-4 h-4 text-[#d4a017]" />
-                    <span className="text-[#d4a017] font-semibold">
+                    <TrendingUp className="w-4 h-4 text-[var(--primary)]" />
+                    <span className="text-[var(--primary)] font-semibold">
                       {c.outcome}
                     </span>
                   </div>
@@ -178,32 +178,32 @@ export default function CaseStudies() {
               {/* Content */}
               <div className="p-8 grid md:grid-cols-2 gap-10">
                 <div>
-                  <h3 className="text-xs uppercase tracking-widest text-[#d4a017] font-body mb-4">
+                  <h3 className="text-xs uppercase tracking-widest text-[var(--primary)] font-body mb-4">
                     The Challenge
                   </h3>
-                  <p className="text-sm text-[#e8e4dc]/60 font-body leading-relaxed">
+                  <p className="text-sm text-gray-500 font-body leading-relaxed">
                     {c.problem}
                   </p>
 
-                  <h3 className="text-xs uppercase tracking-widest text-[#d4a017] font-body mb-4 mt-8">
+                  <h3 className="text-xs uppercase tracking-widest text-[var(--primary)] font-body mb-4 mt-8">
                     Our Solution
                   </h3>
-                  <p className="text-sm text-[#e8e4dc]/60 font-body leading-relaxed">
+                  <p className="text-sm text-gray-500 font-body leading-relaxed">
                     {c.solution}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-xs uppercase tracking-widest text-[#d4a017] font-body mb-4">
+                  <h3 className="text-xs uppercase tracking-widest text-[var(--primary)] font-body mb-4">
                     Results Achieved
                   </h3>
                   <ul className="space-y-3">
                     {c.results.map((r, j) => (
                       <li
                         key={j}
-                        className="flex items-start gap-3 font-body text-sm text-[#e8e4dc]/70"
+                        className="flex items-start gap-3 font-body text-sm text-gray-600"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#d4a017] mt-0.5 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[var(--primary)] mt-0.5 flex-shrink-0" />
                         {r}
                       </li>
                     ))}
@@ -216,7 +216,7 @@ export default function CaseStudies() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 border-t border-[#d4a017]/10 text-center">
+      <section className="py-20 border-t border-gray-200 text-center">
         <div className="max-w-2xl mx-auto px-6">
           <motion.h2
             variants={fadeUp}
@@ -227,11 +227,11 @@ export default function CaseStudies() {
           >
             Your Case Could Be
             <br />
-            <span className="text-gold-gradient">Our Next Success Story.</span>
+            <span className="text-[var(--accent)]">Our Next Success Story.</span>
           </motion.h2>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[#d4a017] text-[#060d16] font-body font-semibold uppercase tracking-widest text-sm hover:bg-[#f0c96b] transition-all duration-300 group"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--primary)] text-white font-body font-semibold uppercase tracking-widest text-sm hover:bg-opacity-90 transition-all duration-300 group"
           >
             Start Your Case{" "}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

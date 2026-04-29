@@ -134,12 +134,12 @@ export default function Services() {
       transition={{ duration: 0.5 }}
     >
       {/* Hero */}
-      <section className="pt-40 pb-24 bg-[#060d16] relative overflow-hidden">
+      <section className="pt-40 pb-24 bg-white relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
             backgroundImage:
-              "linear-gradient(#d4a017 1px, transparent 1px), linear-gradient(90deg, #d4a017 1px, transparent 1px)",
+              "linear-gradient(var(--accent) 1px, transparent 1px), linear-gradient(90deg, var(--accent) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }}
         />
@@ -151,7 +151,7 @@ export default function Services() {
             className="flex items-center gap-3 mb-6"
           >
             <span className="section-divider" />
-            <span className="text-[#d4a017] text-xs uppercase tracking-widest font-body">
+            <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
               Our Services
             </span>
           </motion.div>
@@ -164,13 +164,13 @@ export default function Services() {
           >
             Everything You Need
             <br />
-            <span className="text-gold-gradient">In One Place.</span>
+            <span className="text-[var(--accent)]">In One Place.</span>
           </motion.h1>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section className="py-24 bg-[#060d16]">
+      <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s, i) => (
@@ -181,27 +181,27 @@ export default function Services() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 custom={i}
-                className="bg-[#0d1b2a]/50 border border-[#d4a017]/10 p-8 card-glow group"
+                className="bg-gray-50 border border-gray-200 p-8 shadow-sm hover:shadow-lg transition-shadow border border-gray-100 group"
               >
                 <div className="flex justify-between items-start mb-6">
-                  <s.icon className="w-8 h-8 text-[#d4a017] group-hover:scale-110 transition-transform duration-300" />
-                  <span className="text-xs text-[#d4a017] border border-[#d4a017]/30 px-2 py-1 uppercase tracking-widest font-body">
+                  <s.icon className="w-8 h-8 text-[var(--primary)] group-hover:scale-110 transition-transform duration-300" />
+                  <span className="text-xs text-[var(--primary)] border border-gray-200 px-2 py-1 uppercase tracking-widest font-body">
                     {s.tag}
                   </span>
                 </div>
                 <h3 className="font-display text-2xl font-semibold mb-3">
                   {s.title}
                 </h3>
-                <p className="text-sm text-[#e8e4dc]/50 font-body leading-relaxed mb-6">
+                <p className="text-sm text-gray-500 font-body leading-relaxed mb-6">
                   {s.desc}
                 </p>
                 <ul className="space-y-2">
                   {s.features.map((f, j) => (
                     <li
                       key={j}
-                      className="flex items-center gap-2 text-xs text-[#e8e4dc]/60 font-body"
+                      className="flex items-center gap-2 text-xs text-gray-500 font-body"
                     >
-                      <CheckCircle2 className="w-3 h-3 text-[#d4a017] flex-shrink-0" />
+                      <CheckCircle2 className="w-3 h-3 text-[var(--primary)] flex-shrink-0" />
                       {f}
                     </li>
                   ))}
@@ -213,7 +213,7 @@ export default function Services() {
       </section>
 
       {/* Success Rate Feature */}
-      <section className="py-24 bg-[#0d1b2a]/30">
+      <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             variants={fadeUp}
@@ -224,17 +224,17 @@ export default function Services() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="section-divider" />
-              <BarChart3 className="w-4 h-4 text-[#d4a017]" />
-              <span className="text-[#d4a017] text-xs uppercase tracking-widest font-body">
+              <BarChart3 className="w-4 h-4 text-[var(--primary)]" />
+              <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
                 Success Rate & Case Studies
               </span>
             </div>
             <h2 className="font-display text-4xl font-bold">
-              Numbers That <span className="text-gold-gradient">Speak.</span>
+              Numbers That <span className="text-[var(--accent)]">Speak.</span>
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#d4a017]/10">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-50">
             {[
               {
                 metric: "98%",
@@ -264,15 +264,15 @@ export default function Services() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 custom={i}
-                className="bg-[#060d16] p-8 text-center"
+                className="bg-white p-8 text-center"
               >
-                <div className="font-display text-4xl font-bold text-gold-gradient mb-2">
+                <div className="font-display text-4xl font-bold text-[var(--accent)] mb-2">
                   {item.metric}
                 </div>
                 <div className="font-body text-sm font-medium mb-1">
                   {item.label}
                 </div>
-                <div className="text-xs text-[#e8e4dc]/30 font-body">
+                <div className="text-xs text-gray-400 font-body">
                   {item.sub}
                 </div>
               </motion.div>
@@ -282,7 +282,7 @@ export default function Services() {
       </section>
 
       {/* Real-Time Policy Feed */}
-      <section className="py-24 bg-[#060d16]">
+      <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             variants={fadeUp}
@@ -293,19 +293,19 @@ export default function Services() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="section-divider" />
-              <Rss className="w-4 h-4 text-[#d4a017]" />
-              <span className="text-[#d4a017] text-xs uppercase tracking-widest font-body">
+              <Rss className="w-4 h-4 text-[var(--primary)]" />
+              <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
                 Real-Time Policy Feed
               </span>
             </div>
             <h2 className="font-display text-4xl font-bold">
               Stay Ahead of
               <br />
-              <span className="text-gold-gradient">Policy Changes.</span>
+              <span className="text-[var(--accent)]">Policy Changes.</span>
             </h2>
           </motion.div>
 
-          <div className="space-y-px bg-[#d4a017]/10">
+          <div className="space-y-px bg-gray-50">
             {policyFeed.map((item, i) => (
               <motion.div
                 key={i}
@@ -314,22 +314,22 @@ export default function Services() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 custom={i}
-                className="bg-[#060d16] p-6 flex flex-col md:flex-row md:items-center gap-4 hover:bg-[#0d1b2a]/50 transition-colors group"
+                className="bg-white p-6 flex flex-col md:flex-row md:items-center gap-4 hover:bg-gray-50 transition-colors group"
               >
                 <div className="flex items-center gap-3 min-w-[100px]">
-                  <div className="w-2 h-2 rounded-full bg-[#d4a017] animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-[var(--primary)] animate-pulse" />
                   <span className="font-body font-semibold text-sm">
                     {item.country}
                   </span>
                 </div>
-                <p className="font-body text-sm text-[#e8e4dc]/70 flex-1">
+                <p className="font-body text-sm text-gray-600 flex-1">
                   {item.update}
                 </p>
                 <div className="flex items-center gap-4">
-                  <span className="text-xs text-[#d4a017] border border-[#d4a017]/20 px-2 py-0.5 font-body uppercase tracking-widest">
+                  <span className="text-xs text-[var(--primary)] border border-gray-200 px-2 py-0.5 font-body uppercase tracking-widest">
                     {item.tag}
                   </span>
-                  <span className="text-xs text-[#e8e4dc]/30 font-body whitespace-nowrap">
+                  <span className="text-xs text-gray-400 font-body whitespace-nowrap">
                     {item.date}
                   </span>
                 </div>
@@ -340,7 +340,7 @@ export default function Services() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 border-t border-[#d4a017]/10 text-center">
+      <section className="py-20 border-t border-gray-200 text-center">
         <div className="max-w-2xl mx-auto px-6">
           <motion.h2
             variants={fadeUp}
@@ -350,11 +350,11 @@ export default function Services() {
             className="font-display text-4xl font-bold mb-6"
           >
             Which Visa Is{" "}
-            <span className="text-gold-gradient">Right for You?</span>
+            <span className="text-[var(--accent)]">Right for You?</span>
           </motion.h2>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[#d4a017] text-[#060d16] font-body font-semibold uppercase tracking-widest text-sm hover:bg-[#f0c96b] transition-all duration-300 group"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--primary)] text-white font-body font-semibold uppercase tracking-widest text-sm hover:bg-opacity-90 transition-all duration-300 group"
           >
             Talk to an Expert{" "}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

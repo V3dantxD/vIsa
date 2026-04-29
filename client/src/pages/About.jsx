@@ -68,12 +68,12 @@ export default function About() {
       transition={{ duration: 0.5 }}
     >
       {/* Hero */}
-      <section className="pt-40 pb-24 bg-[#060d16] relative overflow-hidden">
+      <section className="pt-40 pb-24 bg-white relative overflow-hidden">
         <div
           className="absolute top-0 right-0 w-1/2 h-full opacity-5"
           style={{
             background:
-              "radial-gradient(ellipse at right, #d4a017, transparent 70%)",
+              "radial-gradient(ellipse at right, var(--accent), transparent 70%)",
           }}
         />
         <div className="max-w-5xl mx-auto px-6">
@@ -85,7 +85,7 @@ export default function About() {
             className="flex items-center gap-3 mb-6"
           >
             <span className="section-divider" />
-            <span className="text-[#d4a017] text-xs uppercase tracking-widest font-body">
+            <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
               About VizaElite
             </span>
           </motion.div>
@@ -98,14 +98,14 @@ export default function About() {
           >
             Experts Who've
             <br />
-            <span className="text-gold-gradient">Been There.</span>
+            <span className="text-[var(--accent)]">Been There.</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="visible"
             custom={2}
-            className="font-body text-lg text-[#e8e4dc]/60 max-w-2xl leading-relaxed"
+            className="font-body text-lg text-gray-500 max-w-2xl leading-relaxed"
           >
             Founded in 2009, VizaElite was built on a singular belief: that
             access to the world should not be determined by bureaucratic
@@ -116,7 +116,7 @@ export default function About() {
       </section>
 
       {/* Story */}
-      <section className="py-24 bg-[#0d1b2a]/30">
+      <section className="py-24 bg-gray-50">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-20">
             <motion.div
@@ -125,10 +125,10 @@ export default function About() {
               whileInView="visible"
               viewport={{ once: true }}
             >
-              <h2 className="font-display text-4xl font-bold mb-6 gold-underline pb-4">
+              <h2 className="font-display text-4xl font-bold mb-6 border-b-2 border-[var(--accent)] inline-block pb-4">
                 Our Story
               </h2>
-              <div className="space-y-4 text-[#e8e4dc]/60 font-body leading-relaxed text-sm">
+              <div className="space-y-4 text-gray-500 font-body leading-relaxed text-sm">
                 <p>
                   VizaElite was born out of a personal experience. Our founder,
                   Sophia Hartwell, navigated a grueling 18-month immigration
@@ -163,12 +163,12 @@ export default function About() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="flex justify-between items-center border-b border-[#d4a017]/10 pb-4"
+                    className="flex justify-between items-center border-b border-gray-200 pb-4"
                   >
-                    <span className="text-xs uppercase tracking-widest text-[#e8e4dc]/40 font-body">
+                    <span className="text-xs uppercase tracking-widest text-gray-400 font-body">
                       {item.label}
                     </span>
-                    <span className="font-body font-medium text-sm text-[#e8e4dc]/80">
+                    <span className="font-body font-medium text-sm text-gray-700">
                       {item.value}
                     </span>
                   </div>
@@ -180,7 +180,7 @@ export default function About() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-24 bg-[#060d16]">
+      <section className="py-24 bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-6">
             {[
@@ -202,15 +202,15 @@ export default function About() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 custom={i}
-                className="border border-[#d4a017]/15 p-10 bg-[#0d1b2a]/50"
+                className="border border-gray-200 p-10 bg-gray-50"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <item.icon className="w-6 h-6 text-[#d4a017]" />
-                  <span className="text-xs uppercase tracking-widest text-[#d4a017] font-body">
+                  <item.icon className="w-6 h-6 text-[var(--primary)]" />
+                  <span className="text-xs uppercase tracking-widest text-[var(--primary)] font-body">
                     {item.label}
                   </span>
                 </div>
-                <p className="font-body text-[#e8e4dc]/70 leading-relaxed">
+                <p className="font-body text-gray-600 leading-relaxed">
                   {item.text}
                 </p>
               </motion.div>
@@ -220,7 +220,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="py-24 bg-[#0d1b2a]/30">
+      <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             variants={fadeUp}
@@ -231,7 +231,7 @@ export default function About() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="section-divider" />
-              <span className="text-[#d4a017] text-xs uppercase tracking-widest font-body">
+              <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
                 Our Values
               </span>
             </div>
@@ -246,13 +246,13 @@ export default function About() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 custom={i}
-                className="bg-[#060d16] border border-[#d4a017]/10 p-8 card-glow group"
+                className="bg-white border border-gray-200 p-8 shadow-sm hover:shadow-lg transition-shadow border border-gray-100 group"
               >
-                <v.icon className="w-8 h-8 text-[#d4a017] mb-5 group-hover:scale-110 transition-transform duration-300" />
+                <v.icon className="w-8 h-8 text-[var(--primary)] mb-5 group-hover:scale-110 transition-transform duration-300" />
                 <h3 className="font-display text-xl font-semibold mb-3">
                   {v.title}
                 </h3>
-                <p className="text-sm text-[#e8e4dc]/50 font-body leading-relaxed">
+                <p className="text-sm text-gray-500 font-body leading-relaxed">
                   {v.desc}
                 </p>
               </motion.div>
@@ -262,7 +262,7 @@ export default function About() {
       </section>
 
       {/* Team */}
-      <section className="py-24 bg-[#060d16]">
+      <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             variants={fadeUp}
@@ -273,13 +273,13 @@ export default function About() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="section-divider" />
-              <span className="text-[#d4a017] text-xs uppercase tracking-widest font-body">
+              <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
                 Leadership
               </span>
             </div>
             <h2 className="font-display text-4xl font-bold">
               The Team Behind{" "}
-              <span className="text-gold-gradient">Every Win.</span>
+              <span className="text-[var(--accent)]">Every Win.</span>
             </h2>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -291,12 +291,12 @@ export default function About() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 custom={i}
-                className="border border-[#d4a017]/10 p-6 card-glow group"
+                className="border border-gray-200 p-6 shadow-sm hover:shadow-lg transition-shadow border border-gray-100 group"
               >
                 <div
-                  className="w-full aspect-square mb-5 flex items-center justify-center text-4xl font-display font-bold text-[#d4a017]"
+                  className="w-full aspect-square mb-5 flex items-center justify-center text-4xl font-display font-bold text-[var(--primary)]"
                   style={{
-                    background: "linear-gradient(135deg, #0d1b2a, #1a2f45)",
+                    background: "linear-gradient(135deg, var(--bg-offwhite), var(--bg-light))",
                   }}
                 >
                   {member.name
@@ -305,10 +305,10 @@ export default function About() {
                     .join("")}
                 </div>
                 <h3 className="font-body font-semibold mb-1">{member.name}</h3>
-                <p className="text-xs text-[#d4a017] uppercase tracking-widest font-body">
+                <p className="text-xs text-[var(--primary)] uppercase tracking-widest font-body">
                   {member.role}
                 </p>
-                <p className="text-xs text-[#e8e4dc]/40 font-body mt-2">
+                <p className="text-xs text-gray-400 font-body mt-2">
                   {member.exp} experience
                 </p>
               </motion.div>
@@ -318,7 +318,7 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 border-t border-[#d4a017]/10">
+      <section className="py-20 border-t border-gray-200">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.h2
             variants={fadeUp}
@@ -328,11 +328,11 @@ export default function About() {
             className="font-display text-4xl font-bold mb-6"
           >
             Let's Build Your Future{" "}
-            <span className="text-gold-gradient">Together.</span>
+            <span className="text-[var(--accent)]">Together.</span>
           </motion.h2>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[#d4a017] text-[#060d16] font-body font-semibold uppercase tracking-widest text-sm hover:bg-[#f0c96b] transition-all duration-300 group"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--primary)] text-white font-body font-semibold uppercase tracking-widest text-sm hover:bg-opacity-90 transition-all duration-300 group"
           >
             Start Your Journey{" "}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
