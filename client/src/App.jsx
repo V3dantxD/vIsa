@@ -12,7 +12,7 @@ import Contact from "./pages/Contact";
 export default function App() {
   const location = useLocation();
   return (
-    <div className="grain min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <ScrollToTop />
       <Navbar />
       <main className="flex-1">

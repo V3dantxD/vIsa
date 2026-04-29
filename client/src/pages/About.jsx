@@ -9,15 +9,14 @@ import {
   Zap,
   Users,
 } from "lucide-react";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.1, ease: "easeOut" },
-  }),
-};
+import {
+  fadeUp,
+  slideInLeft,
+  slideInRight,
+  scaleIn,
+  staggerContainer,
+  pageTransition,
+} from "../lib/animations";
 
 const values = [
   {
@@ -59,53 +58,72 @@ const team = [
   { name: "David Chen", role: "Asia-Pacific Consultant", exp: "11 years" },
 ];
 
+const facts = [
+  { label: "Founded", value: "2009" },
+  { label: "Offices", value: "Dubai · London · Singapore" },
+  { label: "Team Members", value: "80+ Professionals" },
+  { label: "Accreditations", value: "OISC · IAMRA · AIRC" },
+];
+
 export default function About() {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      variants={pageTransition}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
     >
-      {/* Hero */}
-      <section className="pt-40 pb-24 bg-white relative overflow-hidden">
-        <div
-          className="absolute top-0 right-0 w-1/2 h-full opacity-5"
-          style={{
-            background:
-              "radial-gradient(ellipse at right, var(--accent), transparent 70%)",
-          }}
+      {/* ── HERO ── */}
+      <section className="pt-40 pb-24 bg-surface relative overflow-hidden">
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.3, 0.15] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-0 right-0 w-1/2 h-full blur-3xl"
+          style={{ background: "radial-gradient(ellipse at right, var(--accent), transparent 70%)" }}
         />
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6 relative">
           <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
             className="flex items-center gap-3 mb-6"
           >
-            <span className="section-divider" />
-            <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
+            <motion.span
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.5 }}
+              className="origin-left w-10 h-px bg-accent inline-block"
+            />
+            <span className="text-accent text-xs uppercase tracking-widest font-body font-bold">
               About VizaElite
             </span>
           </motion.div>
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={1}
-            className="font-display text-6xl md:text-7xl font-bold leading-tight mb-8"
-          >
-            Experts Who've
-            <br />
-            <span className="text-[var(--accent)]">Been There.</span>
-          </motion.h1>
+
+          <div className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tighter font-black leading-[1.05] mb-8">
+            {["Experts Who've", "Been There."].map((line, li) => (
+              <div key={li} className="overflow-hidden">
+                <motion.div
+                  initial={{ y: "110%" }}
+                  animate={{ y: "0%" }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.15 + li * 0.15,
+                    ease: [0.25, 0.46, 0.45, 0.94],
+                  }}
+                  className={li === 1 ? "text-accent" : "text-foreground"}
+                >
+                  {line}
+                </motion.div>
+              </div>
+            ))}
+          </div>
+
           <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            custom={2}
-            className="font-body text-lg text-gray-500 max-w-2xl leading-relaxed"
+            custom={3}
+            className="font-body text-lg text-foreground-muted max-w-2xl leading-relaxed"
           >
             Founded in 2009, VizaElite was built on a singular belief: that
             access to the world should not be determined by bureaucratic
@@ -115,20 +133,20 @@ export default function About() {
         </div>
       </section>
 
-      {/* Story */}
-      <section className="py-24 bg-gray-50">
+      {/* ── STORY ── */}
+      <section className="py-24 bg-surface-muted">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-20">
             <motion.div
-              variants={fadeUp}
+              variants={slideInLeft}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "-80px" }}
             >
-              <h2 className="font-display text-4xl font-bold mb-6 border-b-2 border-[var(--accent)] inline-block pb-4">
-                Our Story
+              <h2 className="font-display text-4xl font-black tracking-tight mb-6 text-foreground">
+                Our <span className="text-accent border-b-4 border-accent pb-1">Story</span>
               </h2>
-              <div className="space-y-4 text-gray-500 font-body leading-relaxed text-sm">
+              <div className="space-y-4 text-foreground-muted font-body leading-relaxed text-sm">
                 <p>
                   VizaElite was born out of a personal experience. Our founder,
                   Sophia Hartwell, navigated a grueling 18-month immigration
@@ -148,41 +166,53 @@ export default function About() {
                 </p>
               </div>
             </motion.div>
+
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              variants={slideInRight}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
             >
-              <div className="space-y-4">
-                {[
-                  { label: "Founded", value: "2009" },
-                  { label: "Offices", value: "Dubai · London · Singapore" },
-                  { label: "Team Members", value: "80+ Professionals" },
-                  { label: "Accreditations", value: "OISC · IAMRA · AIRC" },
-                ].map((item, i) => (
-                  <div
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="space-y-0 cool-box overflow-hidden"
+              >
+                {facts.map((item, i) => (
+                  <motion.div
                     key={i}
-                    className="flex justify-between items-center border-b border-gray-200 pb-4"
+                    variants={fadeUp}
+                    custom={i}
+                    whileHover={{ x: 6, backgroundColor: "rgba(234,179,8,0.05)" }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    className="flex justify-between items-center border-b border-border p-5 last:border-0"
                   >
-                    <span className="text-xs uppercase tracking-widest text-gray-400 font-body">
+                    <span className="text-xs uppercase tracking-widest text-foreground-muted font-body">
                       {item.label}
                     </span>
-                    <span className="font-body font-medium text-sm text-gray-700">
+                    <span className="font-body font-semibold text-sm text-foreground">
                       {item.value}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="py-24 bg-white">
+      {/* ── MISSION & VISION ── */}
+      <section className="py-24 bg-surface">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid md:grid-cols-2 gap-6"
+          >
             {[
               {
                 icon: Target,
@@ -197,30 +227,35 @@ export default function About() {
             ].map((item, i) => (
               <motion.div
                 key={i}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
+                variants={scaleIn}
                 custom={i}
-                className="border border-gray-200 p-10 bg-gray-50"
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 250 }}
+                className="cool-box p-10"
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <item.icon className="w-6 h-6 text-[var(--primary)]" />
-                  <span className="text-xs uppercase tracking-widest text-[var(--primary)] font-body">
+                <motion.div
+                  whileHover={{ rotate: 360, scale: 1.2 }}
+                  transition={{ duration: 0.6 }}
+                  className="flex items-center gap-3 mb-6"
+                >
+                  <div className="w-10 h-10 rounded-2xl bg-accent/10 flex items-center justify-center">
+                    <item.icon className="w-5 h-5 text-accent" />
+                  </div>
+                  <span className="text-xs uppercase tracking-widest text-accent font-body font-bold">
                     {item.label}
                   </span>
-                </div>
-                <p className="font-body text-gray-600 leading-relaxed">
+                </motion.div>
+                <p className="font-body text-foreground-muted leading-relaxed">
                   {item.text}
                 </p>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-24 bg-gray-50">
+      {/* ── VALUES ── */}
+      <section className="py-24 bg-surface-muted">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             variants={fadeUp}
@@ -230,39 +265,51 @@ export default function About() {
             className="mb-16"
           >
             <div className="flex items-center gap-3 mb-4">
-              <span className="section-divider" />
-              <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
+              <span className="w-10 h-px bg-accent inline-block" />
+              <span className="text-accent text-xs uppercase tracking-widest font-body font-bold">
                 Our Values
               </span>
             </div>
-            <h2 className="font-display text-4xl font-bold">What Drives Us</h2>
+            <h2 className="font-display text-4xl font-black tracking-tight text-foreground">What Drives Us</h2>
           </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
             {values.map((v, i) => (
               <motion.div
                 key={i}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
+                variants={scaleIn}
                 custom={i}
-                className="bg-white border border-gray-200 p-8 shadow-sm hover:shadow-lg transition-shadow border border-gray-100 group"
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 250 }}
+                className="cool-box p-8 group"
               >
-                <v.icon className="w-8 h-8 text-[var(--primary)] mb-5 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="font-display text-xl font-semibold mb-3">
+                <motion.div
+                  whileHover={{ scale: 1.2, rotate: 15 }}
+                  transition={{ type: "spring", stiffness: 400 }}
+                  className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center mb-5"
+                >
+                  <v.icon className="w-6 h-6 text-accent" />
+                </motion.div>
+                <h3 className="font-display text-xl font-bold tracking-tight mb-3 text-foreground">
                   {v.title}
                 </h3>
-                <p className="text-sm text-gray-500 font-body leading-relaxed">
+                <p className="text-sm text-foreground-muted font-body leading-relaxed">
                   {v.desc}
                 </p>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-24 bg-white">
+      {/* ── TEAM ── */}
+      <section className="py-24 bg-surface">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             variants={fadeUp}
@@ -272,71 +319,73 @@ export default function About() {
             className="mb-16"
           >
             <div className="flex items-center gap-3 mb-4">
-              <span className="section-divider" />
-              <span className="text-[var(--primary)] text-xs uppercase tracking-widest font-body">
+              <span className="w-10 h-px bg-accent inline-block" />
+              <span className="text-accent text-xs uppercase tracking-widest font-body font-bold">
                 Leadership
               </span>
             </div>
-            <h2 className="font-display text-4xl font-bold">
+            <h2 className="font-display text-4xl font-black tracking-tight text-foreground">
               The Team Behind{" "}
-              <span className="text-[var(--accent)]">Every Win.</span>
+              <span className="text-accent">Every Win.</span>
             </h2>
           </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {team.map((member, i) => (
               <motion.div
                 key={i}
                 variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
                 custom={i}
-                className="border border-gray-200 p-6 shadow-sm hover:shadow-lg transition-shadow border border-gray-100 group"
+                whileHover={{ y: -8 }}
+                transition={{ type: "spring", stiffness: 250 }}
+                className="cool-box group overflow-hidden"
               >
-                <div
-                  className="w-full aspect-square mb-5 flex items-center justify-center text-4xl font-display font-bold text-[var(--primary)]"
-                  style={{
-                    background: "linear-gradient(135deg, var(--bg-offwhite), var(--bg-light))",
-                  }}
-                >
-                  {member.name
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")}
+                <div className="w-full aspect-square flex items-center justify-center text-4xl font-display font-black tracking-tight text-accent bg-accent/10 group-hover:bg-accent/20 transition-colors duration-500">
+                  {member.name.split(" ").map((n) => n[0]).join("")}
                 </div>
-                <h3 className="font-body font-semibold mb-1">{member.name}</h3>
-                <p className="text-xs text-[var(--primary)] uppercase tracking-widest font-body">
-                  {member.role}
-                </p>
-                <p className="text-xs text-gray-400 font-body mt-2">
-                  {member.exp} experience
-                </p>
+                <div className="p-6">
+                  <h3 className="font-display font-bold text-foreground mb-1">{member.name}</h3>
+                  <p className="text-xs text-accent uppercase tracking-widest font-body font-bold">
+                    {member.role}
+                  </p>
+                  <p className="text-xs text-foreground-muted font-body mt-2">
+                    {member.exp} experience
+                  </p>
+                </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 border-t border-gray-200">
+      {/* ── CTA ── */}
+      <section className="py-20 border-t border-border bg-background">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.h2
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="font-display text-4xl font-bold mb-6"
+            className="font-display text-4xl font-black tracking-tight mb-6 text-foreground"
           >
             Let's Build Your Future{" "}
-            <span className="text-[var(--accent)]">Together.</span>
+            <span className="text-accent">Together.</span>
           </motion.h2>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--primary)] text-white font-body font-semibold uppercase tracking-widest text-sm hover:bg-opacity-90 transition-all duration-300 group"
-          >
-            Start Your Journey{" "}
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+            <Link
+              to="/contact"
+              className="cool-button inline-flex items-center gap-3 px-8 py-4 text-sm uppercase tracking-widest font-body"
+            >
+              Start Your Journey{" "}
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </motion.div>
         </div>
       </section>
     </motion.div>

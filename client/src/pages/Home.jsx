@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useRef } from "react";
 import {
   ArrowRight,
   ShieldCheck,
@@ -11,15 +12,15 @@ import {
   ChevronRight,
   Star,
 } from "lucide-react";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.1, ease: "easeOut" },
-  }),
-};
+import {
+  fadeUp,
+  fadeIn,
+  slideInLeft,
+  slideInRight,
+  scaleIn,
+  staggerContainer,
+  pageTransition,
+} from "../lib/animations";
 
 const stats = [
   { value: "98%", label: "Success Rate" },
@@ -72,78 +73,118 @@ const testimonials = [
   },
 ];
 
-export default function Home() {
+function StatCard({ stat, i }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="bg-white text-gray-900"
+      ref={ref}
+      variants={scaleIn}
+      initial="hidden"
+      animate={inView ? "visible" : "hidden"}
+      custom={i}
+      className="text-center"
+    >
+      <div className="font-display text-4xl font-black text-accent">{stat.value}</div>
+      <div className="text-xs text-foreground-muted uppercase tracking-widest font-body mt-1">
+        {stat.label}
+      </div>
+    </motion.div>
+  );
+}
+
+export default function Home() {
+  const servicesRef = useRef(null);
+  const servicesInView = useInView(servicesRef, { once: true, margin: "-100px" });
+
+  return (
+    <motion.div
+      variants={pageTransition}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="bg-background text-foreground"
     >
       {/* ── HERO ── */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-white" />
-          <div
-            className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full opacity-10"
-            style={{
-              background: "radial-gradient(circle, var(--accent), transparent 70%)",
-            }}
-          />
-          <div
-            className="absolute bottom-1/3 left-1/4 w-64 h-64 rounded-full opacity-5"
-            style={{
-              background: "radial-gradient(circle, var(--primary), transparent 70%)",
-            }}
-          />
-          {/* Grid pattern */}
-          <div
-            className="absolute inset-0 opacity-[0.05]"
-            style={{
-              backgroundImage:
-                "linear-gradient(var(--primary) 1px, transparent 1px), linear-gradient(90deg, var(--primary) 1px, transparent 1px)",
-              backgroundSize: "80px 80px",
-            }}
-          />
-        </div>
+        {/* Animated ambient blobs */}
+        <motion.div
+          animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.25, 0.15] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl"
+          style={{ background: "var(--accent)" }}
+        />
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], opacity: [0.08, 0.15, 0.08] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-1/3 left-1/4 w-64 h-64 rounded-full blur-3xl"
+          style={{ background: "var(--primary)" }}
+        />
 
-        <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-20">
+        {/* Animated grid */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.04 }}
+          transition={{ duration: 2 }}
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(var(--foreground) 1px, transparent 1px), linear-gradient(90deg, var(--foreground) 1px, transparent 1px)",
+            backgroundSize: "80px 80px",
+          }}
+        />
+
+        <div className="relative max-w-7xl mx-auto px-6 pt-36 pb-20">
           <div className="max-w-4xl">
+            {/* Badge */}
             <motion.div
-              variants={fadeUp}
+              variants={fadeIn}
               initial="hidden"
               animate="visible"
-              custom={0}
               className="flex items-center gap-3 mb-8"
             >
-              <span className="w-10 h-px bg-[var(--accent)] inline-block" />
-              <span className="text-[var(--accent)] text-sm font-bold uppercase tracking-widest font-body">
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="origin-left w-10 h-px bg-accent inline-block"
+              />
+              <motion.span
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                className="text-accent text-sm font-bold uppercase tracking-widest font-body"
+              >
                 Premium Immigration Consultancy
-              </span>
+              </motion.span>
             </motion.div>
 
-            <motion.h1
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={1}
-              className="font-display text-6xl md:text-8xl font-bold leading-[1.0] mb-8 text-[var(--primary)]"
-            >
-              Your Path to
-              <br />
-              <span className="text-[var(--accent)]">Global Freedom</span>
-              <br />
-              Starts Here.
-            </motion.h1>
+            {/* Headline — word-by-word reveal */}
+            <div className="font-display text-6xl md:text-7xl lg:text-[5.5rem] tracking-tighter font-black leading-[1.05] mb-8">
+              {["Your Path to", "Global Freedom", "Starts Here."].map((line, li) => (
+                <div key={li} className="overflow-hidden">
+                  <motion.div
+                    initial={{ y: "110%" }}
+                    animate={{ y: "0%" }}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.1 + li * 0.15,
+                      ease: [0.25, 0.46, 0.45, 0.94],
+                    }}
+                    className={li === 1 ? "text-accent" : "text-foreground"}
+                  >
+                    {line}
+                  </motion.div>
+                </div>
+              ))}
+            </div>
 
             <motion.p
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              custom={2}
-              className="font-body text-lg text-gray-500 max-w-xl leading-relaxed mb-12"
+              custom={4}
+              className="font-body text-lg text-foreground-muted max-w-xl leading-relaxed mb-12"
             >
               We craft precision-engineered immigration strategies for ambitious
               individuals and forward-thinking businesses — with a 98% visa
@@ -154,43 +195,52 @@ export default function Home() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              custom={3}
+              custom={5}
               className="flex flex-wrap gap-4"
             >
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--primary)] text-white font-body font-semibold uppercase tracking-widest text-sm rounded shadow hover:bg-opacity-90 transition-all duration-300 group"
-              >
-                Book Consultation
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-3 px-8 py-4 border border-gray-300 text-gray-600 font-body uppercase tracking-widest text-sm rounded hover:border-[var(--primary)] hover:text-[var(--primary)] bg-white transition-all duration-300"
-              >
-                Our Services
-              </Link>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/contact"
+                  className="cool-button inline-flex items-center gap-3 px-8 py-4 text-sm uppercase tracking-widest font-body"
+                >
+                  Book Consultation
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-3 px-8 py-4 border border-border text-foreground-muted font-body uppercase tracking-widest text-sm rounded-full hover:border-accent hover:text-accent bg-surface transition-all duration-300"
+                >
+                  Our Services
+                </Link>
+              </motion.div>
             </motion.div>
           </div>
 
           {/* Stats floating card */}
           <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
+            variants={slideInRight}
+            initial="hidden"
+            animate="visible"
             className="absolute right-6 top-1/2 -translate-y-1/2 hidden lg:block"
           >
-            <div className="bg-white/90 backdrop-blur-xl border border-gray-100 shadow-xl rounded-lg p-8 w-56">
+            <div className="cool-box p-8 w-56">
               <div className="space-y-6">
                 {stats.map((s, i) => (
-                  <div key={i}>
-                    <div className="font-display text-3xl font-bold text-[var(--primary)]">
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1 + i * 0.15, duration: 0.5 }}
+                  >
+                    <div className="font-display text-3xl font-black text-accent">
                       {s.value}
                     </div>
-                    <div className="text-xs text-gray-500 uppercase tracking-wider font-body mt-1">
+                    <div className="text-xs text-foreground-muted uppercase tracking-wider font-body mt-1">
                       {s.label}
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -199,181 +249,209 @@ export default function Home() {
 
         {/* Scroll cue */}
         <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-[10px] text-gray-400 uppercase tracking-widest font-body">
+          <span className="text-[10px] text-foreground-muted uppercase tracking-wider font-body">
             Scroll
           </span>
-          <div className="w-px h-12 bg-gradient-to-b from-[var(--primary)] to-transparent opacity-50" />
+          <motion.div
+            animate={{ scaleY: [0.5, 1, 0.5], opacity: [0.3, 1, 0.3] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="w-px h-12 bg-gradient-to-b from-accent to-transparent origin-top"
+          />
         </motion.div>
       </section>
 
       {/* ── STATS MOBILE ── */}
-      <section className="lg:hidden py-12 bg-gray-50 border-y border-gray-200">
+      <section className="lg:hidden py-12 bg-surface-muted border-y border-border">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 gap-6">
           {stats.map((s, i) => (
-            <motion.div
-              key={i}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              custom={i}
-              className="text-center"
-            >
-              <div className="font-display text-4xl font-bold text-[var(--primary)]">
-                {s.value}
-              </div>
-              <div className="text-xs text-gray-500 uppercase tracking-wider font-body mt-1">
-                {s.label}
-              </div>
-            </motion.div>
+            <StatCard key={i} stat={s} i={i} />
           ))}
         </div>
       </section>
 
       {/* ── SERVICES OVERVIEW ── */}
-      <section className="py-32 bg-white">
+      <section className="py-32 bg-background" ref={servicesRef}>
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            variants={fadeUp}
+            variants={staggerContainer}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+            animate={servicesInView ? "visible" : "hidden"}
             className="mb-16"
           >
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-10 h-px bg-[var(--accent)] inline-block" />
-              <span className="text-[var(--accent)] text-sm font-bold uppercase tracking-widest font-body">
+            <motion.div variants={fadeIn} className="flex items-center gap-3 mb-4">
+              <motion.span
+                variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 0.5 } } }}
+                className="origin-left w-10 h-px bg-accent inline-block"
+              />
+              <motion.span variants={fadeIn} className="text-accent text-sm font-bold uppercase tracking-widest font-body">
                 What We Do
-              </span>
-            </div>
-            <h2 className="font-display text-5xl font-bold text-[var(--primary)]">
+              </motion.span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="font-display text-5xl font-black tracking-tight text-foreground">
               Visa Services
               <br />
-              <span className="text-[var(--accent)]">Built for Outcomes.</span>
-            </h2>
+              <span className="text-accent">Built for Outcomes.</span>
+            </motion.h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate={servicesInView ? "visible" : "hidden"}
+            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {services.map((s, i) => (
               <motion.div
                 key={i}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
+                variants={scaleIn}
                 custom={i}
-                className="bg-gray-50 rounded-lg p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group cursor-pointer"
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 300 }}
+                className="cool-box p-8 group cursor-pointer"
               >
-                <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center mb-6 shadow-sm border border-gray-100 group-hover:scale-110 transition-transform duration-300">
-                  <s.icon className="w-6 h-6 text-[var(--accent)]" />
-                </div>
-                <h3 className="font-display text-xl font-bold text-[var(--primary)] mb-3">
+                <motion.div
+                  whileHover={{ rotate: 15, scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 400 }}
+                  className="w-14 h-14 rounded-2xl bg-surface flex items-center justify-center mb-6 border border-border"
+                >
+                  <s.icon className="w-6 h-6 text-accent" />
+                </motion.div>
+                <h3 className="font-display text-xl font-bold tracking-tight text-foreground mb-3">
                   {s.title}
                 </h3>
-                <p className="text-sm text-gray-600 font-body leading-relaxed">
+                <p className="text-sm text-foreground-muted font-body leading-relaxed">
                   {s.desc}
                 </p>
-                <div className="mt-6 flex items-center gap-2 text-[var(--accent)] font-bold text-xs uppercase tracking-widest font-body opacity-0 group-hover:opacity-100 transition-opacity">
-                  Learn More <ChevronRight className="w-4 h-4" />
-                </div>
+                <motion.div
+                  initial={{ x: -10, opacity: 0 }}
+                  whileInView={{ x: 0, opacity: 1 }}
+                  className="mt-6 flex items-center gap-2 text-accent font-bold text-xs uppercase tracking-widest font-body opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  Learn More <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </motion.div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ── VALUE PROPOSITION ── */}
-      <section className="py-32 bg-gray-50 border-y border-gray-200">
+      <section className="py-32 bg-surface-muted border-y border-border">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <motion.div
-              variants={fadeUp}
+              variants={slideInLeft}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "-100px" }}
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="w-10 h-px bg-[var(--accent)] inline-block" />
-                <span className="text-[var(--accent)] text-sm font-bold uppercase tracking-widest font-body">
+                <span className="w-10 h-px bg-accent inline-block" />
+                <span className="text-accent text-sm font-bold uppercase tracking-widest font-body">
                   Why VizaElite
                 </span>
               </div>
-              <h2 className="font-display text-5xl font-bold text-[var(--primary)] leading-tight mb-8">
+              <h2 className="font-display text-5xl font-black tracking-tight text-foreground leading-tight mb-8">
                 Precision. Strategy.
                 <br />
-                <span className="text-[var(--accent)]">Certainty.</span>
+                <span className="text-accent">Certainty.</span>
               </h2>
-              <p className="text-gray-600 font-body leading-relaxed mb-10">
+              <p className="text-foreground-muted font-body leading-relaxed mb-10">
                 We don't just file paperwork — we architect your immigration
                 journey from day one. Our team of certified immigration lawyers
                 and policy experts build robust, court-ready applications that
                 leave nothing to chance.
               </p>
-              <ul className="space-y-4 font-medium">
+              <motion.ul
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="space-y-4"
+              >
                 {[
                   "Dedicated case manager from start to approval",
                   "Real-time application tracking dashboard",
                   "Legal review before every submission",
                   "Multi-country strategy for complex cases",
                 ].map((item, i) => (
-                  <li
+                  <motion.li
                     key={i}
-                    className="flex items-start gap-3 font-body text-sm text-gray-700"
+                    variants={fadeUp}
+                    custom={i}
+                    className="flex items-start gap-3 font-body text-sm text-foreground-muted"
                   >
-                    <Award className="w-5 h-5 text-[var(--accent)] mt-0 flex-shrink-0" />
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.1, type: "spring", stiffness: 400 }}
+                    >
+                      <Award className="w-5 h-5 text-accent mt-0 flex-shrink-0" />
+                    </motion.div>
                     {item}
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              variants={slideInRight}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
               className="relative"
             >
-              <div className="bg-white shadow-xl rounded-xl border border-gray-100 p-10 relative z-10">
-                <Clock className="w-10 h-10 text-[var(--accent)] mb-6" />
-                <div className="font-display text-5xl text-[var(--primary)] font-bold mb-2">
+              <div className="cool-box p-10 relative z-10">
+                <motion.div
+                  animate={{ rotate: [0, 10, -10, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="inline-block mb-6"
+                >
+                  <Clock className="w-10 h-10 text-accent" />
+                </motion.div>
+                <div className="font-display text-5xl text-foreground font-black tracking-tight mb-2">
                   72 hrs
                 </div>
-                <p className="text-gray-500 font-body text-sm mb-8">
+                <p className="text-foreground-muted font-body text-sm mb-8">
                   Average first consultation response time
                 </p>
-                <div className="w-full h-px bg-gray-200 mb-8" />
+                <div className="w-full h-px bg-border mb-8" />
                 <div className="grid grid-cols-2 gap-6">
-                  <div>
-                    <div className="font-display text-3xl font-bold text-[var(--primary)]">
-                      98%
-                    </div>
-                    <div className="text-xs text-gray-500 font-bold font-body uppercase tracking-wider mt-1">
-                      Approval Rate
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-display text-3xl font-bold text-[var(--primary)]">
-                      4.9★
-                    </div>
-                    <div className="text-xs text-gray-500 font-bold font-body uppercase tracking-wider mt-1">
-                      Client Rating
-                    </div>
-                  </div>
+                  {[{ v: "98%", l: "Approval Rate" }, { v: "4.9★", l: "Client Rating" }].map((s, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3 + i * 0.15 }}
+                    >
+                      <div className="font-display text-3xl font-black text-foreground">{s.v}</div>
+                      <div className="text-xs text-foreground-muted font-bold font-body uppercase tracking-wider mt-1">
+                        {s.l}
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </div>
-              <div className="absolute -bottom-6 -right-6 w-full h-full rounded-xl bg-[var(--primary)] opacity-10 z-0" />
+              <motion.div
+                animate={{ opacity: [0.05, 0.15, 0.05] }}
+                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute -bottom-6 -right-6 w-full h-full rounded-2xl z-0"
+                style={{ background: "var(--accent)" }}
+              />
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* ── TESTIMONIALS ── */}
-      <section className="py-32 bg-white">
+      <section className="py-32 bg-background">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             variants={fadeUp}
@@ -383,99 +461,118 @@ export default function Home() {
             className="mb-16 text-center"
           >
             <div className="flex items-center justify-center gap-3 mb-4">
-              <span className="w-10 h-px bg-[var(--accent)] inline-block" />
-              <span className="text-[var(--accent)] text-sm font-bold uppercase tracking-widest font-body">
+              <span className="w-10 h-px bg-accent inline-block" />
+              <span className="text-accent text-sm font-bold uppercase tracking-widest font-body">
                 Testimonials
               </span>
-              <span className="w-10 h-px bg-[var(--accent)] inline-block" />
+              <span className="w-10 h-px bg-accent inline-block" />
             </div>
-            <h2 className="font-display text-5xl font-bold text-[var(--primary)]">
-              Stories of <span className="text-[var(--accent)]">Success.</span>
+            <h2 className="font-display text-5xl font-black tracking-tight text-foreground">
+              Stories of <span className="text-accent">Success.</span>
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="grid md:grid-cols-3 gap-8"
+          >
             {testimonials.map((t, i) => (
               <motion.div
                 key={i}
                 variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
                 custom={i}
-                className="bg-gray-50 rounded-xl shadow-sm border border-gray-100 p-8 hover:shadow-lg transition-shadow"
+                whileHover={{ y: -6, scale: 1.01 }}
+                transition={{ type: "spring", stiffness: 250 }}
+                className="cool-box p-8"
               >
                 <div className="flex gap-1 mb-6">
                   {[...Array(t.rating)].map((_, j) => (
-                    <Star
+                    <motion.div
                       key={j}
-                      className="w-4 h-4 text-orange-400 fill-orange-400"
-                    />
+                      initial={{ scale: 0, rotate: -30 }}
+                      whileInView={{ scale: 1, rotate: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.1 + j * 0.06, type: "spring", stiffness: 400 }}
+                    >
+                      <Star className="w-4 h-4 text-accent fill-current" />
+                    </motion.div>
                   ))}
                 </div>
-                <p className="font-body text-gray-600 leading-relaxed mb-6 text-sm italic">
+                <p className="font-body text-foreground-muted leading-relaxed mb-6 text-sm italic">
                   "{t.text}"
                 </p>
                 <div>
-                  <div className="font-display text-[var(--primary)] font-bold mb-1">
+                  <div className="font-display text-foreground font-bold mb-1">
                     {t.name}
                   </div>
-                  <div className="text-xs text-[var(--accent)] font-bold uppercase tracking-widest font-body">
+                  <div className="text-xs text-accent font-bold uppercase tracking-widest font-body">
                     {t.country}
                   </div>
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-32 relative overflow-hidden bg-[var(--primary)] text-white">
-        <div
+      <section className="py-32 relative overflow-hidden bg-primary text-primary-foreground">
+        {/* Animated dots */}
+        <motion.div
+          animate={{ backgroundPosition: ["0% 0%", "100% 100%"] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear", repeatType: "reverse" }}
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage: "radial-gradient(var(--accent) 1px, transparent 1px)",
             backgroundSize: "40px 40px",
           }}
         />
+
+        {/* Glowing orb */}
+        <motion.div
+          animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-3xl"
+          style={{ background: "var(--accent)" }}
+        />
+
         <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <motion.h2
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="font-display text-5xl md:text-6xl font-bold mb-6"
-          >
-            Ready to Begin
-            <br />
-            Your <span className="text-[var(--accent)]">Journey?</span>
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={1}
-            className="text-white/80 font-body mb-10 text-lg"
-          >
-            Book a confidential consultation with one of our senior immigration
-            advisors.
-          </motion.p>
           <motion.div
-            variants={fadeUp}
+            variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            custom={2}
           >
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[var(--accent)] text-white rounded font-body font-bold uppercase tracking-widest text-sm shadow-lg hover:shadow-xl hover:bg-orange-500 transition-all duration-300 group"
+            <motion.h2
+              variants={fadeUp}
+              className="font-display text-5xl md:text-6xl font-black tracking-tight mb-6"
             >
-              Schedule Free Consultation
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+              Ready to Begin
+              <br />
+              Your <span className="text-accent">Journey?</span>
+            </motion.h2>
+            <motion.p
+              variants={fadeUp}
+              custom={1}
+              className="text-primary-foreground/80 font-body mb-10 text-lg"
+            >
+              Book a confidential consultation with one of our senior immigration
+              advisors.
+            </motion.p>
+            <motion.div variants={fadeUp} custom={2}>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }}>
+                <Link
+                  to="/contact"
+                  className="cool-button inline-flex items-center justify-center gap-3 px-10 py-5 text-sm uppercase tracking-widest font-body"
+                >
+                  Schedule Free Consultation
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </motion.div>
+            </motion.div>
           </motion.div>
         </div>
       </section>

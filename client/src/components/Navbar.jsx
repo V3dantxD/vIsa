@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Globe2 } from "lucide-react";
+import { Menu, X, Globe2, Sun, Moon } from "lucide-react";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -15,6 +15,18 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+
+  useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -30,18 +42,24 @@ export default function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed z-50 transition-all duration-500 ease-in-out w-full ${
           scrolled
-            ? "bg-white/95 backdrop-blur-xl border-b border-gray-200 py-3 shadow-sm"
-            : "bg-transparent py-6"
+            ? "top-4 px-4"
+            : "top-0 px-0"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <div 
+          className={`mx-auto flex items-center justify-between transition-all duration-500 ${
+            scrolled
+              ? "max-w-6xl glass-panel px-8 py-3 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.06)]"
+              : "max-w-7xl bg-transparent px-6 py-6"
+          }`}
+        >
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <Globe2 className="text-[var(--accent)] w-6 h-6 group-hover:rotate-12 transition-transform duration-300" />
-            <span className="font-display font-bold text-xl tracking-wide text-gray-900">
-              Viza<span className="text-[var(--accent)]">Elite</span>
+            <Globe2 className="text-accent w-6 h-6 group-hover:rotate-12 transition-transform duration-300" />
+            <span className="font-display font-bold text-xl tracking-wide text-foreground">
+              Viza<span className="text-accent">Elite</span>
             </span>
           </Link>
 
@@ -53,13 +71,13 @@ export default function Navbar() {
                   to={link.to}
                   className={`text-sm font-body tracking-wider uppercase transition-colors duration-200 relative group ${
                     location.pathname === link.to
-                      ? "text-[var(--accent)] font-semibold"
-                      : "text-gray-600 hover:text-[var(--accent)]"
+                      ? "text-accent font-semibold"
+                      : "text-foreground-muted hover:text-accent"
                   }`}
                 >
                   {link.label}
                   <span
-                    className={`absolute -bottom-1 left-0 h-px bg-[var(--primary)] transition-all duration-300 ${
+                    className={`absolute -bottom-1 left-0 h-px bg-primary text-primary-foreground transition-all duration-300 ${
                       location.pathname === link.to
                         ? "w-full"
                         : "w-0 group-hover:w-full"
@@ -70,17 +88,26 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* CTA */}
-          <Link
-            to="/contact"
-            className="hidden md:inline-flex items-center gap-2 px-6 py-2.5 border border-gray-200 text-gray-700 bg-white text-sm uppercase tracking-widest font-body hover:bg-gray-50 hover:text-[var(--accent)] transition-all duration-300 font-medium rounded shadow-sm"
-          >
-            Get Started
-          </Link>
+          {/* CTA & Theme */}
+          <div className="hidden md:flex items-center gap-4">
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-full text-foreground-muted hover:text-foreground border border-transparent hover:border-border transition-all duration-300"
+              aria-label="Toggle Theme"
+            >
+              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+            </button>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-6 py-2.5 border border-border text-foreground-muted bg-surface text-sm uppercase tracking-widest font-display font-medium hover:bg-surface-muted hover:text-accent hover:shadow-md transition-all duration-300 rounded-full shadow-sm"
+            >
+              Get Started
+            </Link>
+          </div>
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden text-[var(--primary)] hover:opacity-80 transition-colors"
+            className="md:hidden text-primary hover:opacity-80 transition-colors"
             onClick={() => setOpen(!open)}
           >
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -96,7 +123,7 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-8 md:hidden"
+            className="fixed inset-0 z-40 bg-surface flex flex-col items-center justify-center gap-8 md:hidden"
           >
             {navLinks.map((link, i) => (
               <motion.div
@@ -109,8 +136,8 @@ export default function Navbar() {
                   to={link.to}
                   className={`text-3xl font-display font-semibold ${
                     location.pathname === link.to
-                      ? "text-[var(--primary)]"
-                      : "text-gray-800"
+                      ? "text-primary"
+                      : "text-foreground"
                   }`}
                 >
                   {link.label}
